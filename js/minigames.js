@@ -545,7 +545,7 @@ window.Adilou.Minigames = {
           <div class="game-stage-bar">
             <button type="button" class="btn btn-cream btn-sm" id="xylo-back">⬅️ Fête Foraine</button>
             <strong style="font-size:1.25rem;">🎵 Le Xylophone Magique</strong>
-            <span class="game-stat-pill keyboard-only">Touches clavier : A à K</span>
+            <span class="game-stat-pill">🎵 8 notes</span>
           </div>
 
           <div class="xylo-songs">
@@ -559,7 +559,6 @@ window.Adilou.Minigames = {
             ${this.XYLO_BARS.map((bar, idx) => `
               <button type="button" class="xylo-bar" data-xylo-idx="${idx}" style="background:${bar.color};height:${bar.height}px;">
                 <span>${bar.label}</span>
-                <span class="xylo-key-hint">${bar.key}</span>
               </button>
             `).join('')}
           </div>
@@ -625,7 +624,7 @@ window.Adilou.Minigames = {
     const target = this.xyloGuide.song.notes[this.xyloGuide.step];
     const bar = this.XYLO_BARS[target];
     if (guideEl) {
-      guideEl.textContent = `🎼 ${this.xyloGuide.song.name} (${this.xyloGuide.step + 1}/${this.xyloGuide.song.notes.length}) — Tape : ${bar.label} (${bar.key})`;
+      guideEl.textContent = `🎼 ${this.xyloGuide.song.name} (${this.xyloGuide.step + 1}/${this.xyloGuide.song.notes.length}) — Tape : ${bar.label}`;
     }
     const targetBtn = document.querySelector(`[data-xylo-idx="${target}"]`);
     if (targetBtn) targetBtn.classList.add('guide-next');

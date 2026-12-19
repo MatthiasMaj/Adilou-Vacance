@@ -189,7 +189,6 @@ window.Adilou.App = {
         <div class="profiles-grid">${cards}</div>
         <div class="profiles-actions">
           <button type="button" class="btn btn-green btn-lg" id="btn-show-create">➕ Nouveau joueur</button>
-          <button type="button" class="btn btn-cream btn-lg" id="btn-tablet-help">📱 Jouer sur tablette</button>
         </div>
       `;
     } else {
@@ -223,7 +222,7 @@ window.Adilou.App = {
             <div class="avatar-picker">${avatarsHtml}</div>
           </div>
           <div class="profiles-actions" style="margin-top:6px;">
-            ${profiles.length > 0 ? `<button type="button" class="btn btn-cream" id="btn-cancel-create">⬅️ Retour</button>` : `<button type="button" class="btn btn-cream" id="btn-tablet-help">📱 Tablette</button>`}
+            ${profiles.length > 0 ? `<button type="button" class="btn btn-cream" id="btn-cancel-create">⬅️ Retour</button>` : ''}
             <button type="submit" class="btn btn-orange btn-lg">🚀 C’est parti !</button>
           </div>
         </form>
@@ -292,11 +291,6 @@ window.Adilou.App = {
       });
     });
 
-    document.getElementById('btn-tablet-help')?.addEventListener('click', () => {
-      window.Adilou.Audio.playClick();
-      this.openTabletModal();
-    });
-
     document.getElementById('btn-show-create')?.addEventListener('click', () => {
       window.Adilou.Audio.playClick();
       this.profileView = 'create';
@@ -345,41 +339,6 @@ window.Adilou.App = {
       this.launchConfetti();
       window.Adilou.Village.open();
     });
-  },
-
-  openTabletModal() {
-    this.openModal(`
-      <div style="font-size:2.8rem;">📱✨</div>
-      <h2 style="margin:6px 0;font-size:1.6rem;font-weight:900;">Jouer sur tablette (iPad / Android)</h2>
-      <p style="margin:0 0 12px;font-weight:700;color:#475569;">
-        Connecte la tablette au même <strong>Wi-Fi</strong> que cet ordinateur, puis ouvre cette adresse dans le navigateur de la tablette :
-      </p>
-      <div id="tablet-url-box" style="padding:14px 16px;border-radius:18px;background:#eff6ff;border:3px solid #93c5fd;font-size:1.25rem;font-weight:900;color:#1d4ed8;word-break:break-all;margin-bottom:14px;">
-        Chargement de l’adresse…
-      </div>
-      <p style="margin:0 0 18px;font-size:0.94rem;font-weight:700;color:#64748b;line-height:1.45;">
-        💡 Astuce plein écran : dans Safari (iPad) ou Chrome (Android), appuie sur <strong>Partager / Menu → Sur l’écran d’accueil</strong> pour avoir l’icône d’Adilou comme une vraie application !
-      </p>
-      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-        <button type="button" class="btn btn-green" id="tablet-modal-close">Compris !</button>
-      </div>
-    `);
-    document.getElementById('tablet-modal-close')?.addEventListener('click', () => this.closeModal());
-
-    fetch('/api/lan-info', { cache: 'no-store' })
-      .then(r => (r.ok ? r.json() : Promise.reject(new Error('HTTP'))))
-      .then(info => {
-        const box = document.getElementById('tablet-url-box');
-        if (box) box.textContent = info.url || `http://${info.ip}:${info.port}/`;
-      })
-      .catch(() => {
-        const box = document.getElementById('tablet-url-box');
-        if (box) {
-          box.textContent = window.location.protocol.startsWith('http')
-            ? window.location.href.split('#')[0].split('?')[0]
-            : 'Lance l’icône Adilou Vacances sur le bureau pour activer l’accès Wi-Fi !';
-        }
-      });
   },
 
   openModal(html) {
