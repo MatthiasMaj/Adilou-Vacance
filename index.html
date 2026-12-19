@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#38bdf8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Adilou Vacances">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>Adilou Vacances — Apprends en t'amusant de la PS au CM2 !</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <!-- Global persistent HUD (hidden on profile screen) -->
+  <header id="hud" class="hud hidden" aria-label="Barre de navigation">
+    <div class="hud-left">
+      <button id="hud-home-btn" class="hud-btn hud-home" title="Retour au Village" aria-label="Retour au Village">
+        <span class="btn-icon">🏡</span>
+        <span class="btn-label">Village</span>
+      </button>
+
+      <div id="hud-profile-pill" class="hud-profile-pill" title="Mon profil">
+        <span id="hud-avatar" class="hud-avatar">🦊</span>
+        <span id="hud-name" class="hud-name">Explorateur</span>
+      </div>
+
+      <div class="hud-level-wrap">
+        <label for="hud-level-select" class="sr-only">Niveau scolaire</label>
+        <select id="hud-level-select" class="hud-level-select" title="Changer de niveau scolaire">
+          <!-- populated dynamically -->
+        </select>
+      </div>
+    </div>
+
+    <div class="hud-center">
+      <div class="hud-stat stat-stars" title="Étoiles gagnées">
+        <span class="stat-icon">⭐</span>
+        <span id="hud-stars">0</span>
+      </div>
+      <div class="hud-stat stat-coins" title="Soleils pour le jardin">
+        <span class="stat-icon">☀️</span>
+        <span id="hud-coins">0</span>
+      </div>
+      <div class="hud-stat stat-tokens" title="Jetons de la Fête Foraine">
+        <span class="stat-icon">🎟️</span>
+        <span id="hud-tokens">0</span>
+      </div>
+    </div>
+
+    <div class="hud-right">
+      <button id="hud-notebook-btn" class="hud-btn hud-notebook" title="Carnet de Vacances & Autocollants">
+        <span class="btn-icon">🏆</span>
+        <span class="btn-label">Carnet</span>
+      </button>
+      <button id="hud-voice-btn" class="hud-btn hud-icon-only" title="Activer / couper la voix d'Adilou" aria-label="Voix">
+        <span id="hud-voice-icon">🗣️</span>
+      </button>
+      <button id="hud-sound-btn" class="hud-btn hud-icon-only" title="Activer / couper les sons" aria-label="Sons">
+        <span id="hud-sound-icon">🔊</span>
+      </button>
+      <button id="hud-fullscreen-btn" class="hud-btn hud-icon-only" title="Plein écran" aria-label="Plein écran">
+        <span id="hud-fullscreen-icon">⛶</span>
+      </button>
+      <button id="hud-switch-btn" class="hud-btn hud-icon-only" title="Changer de joueur" aria-label="Changer de profil">
+        <span>👥</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main screen container -->
+  <main id="app-main" class="app-main">
+    <!-- 1. Profile Selection / Creation -->
+    <section id="screen-profiles" class="screen screen-profiles active" aria-label="Choix du joueur">
+      <!-- Rendered by js/app.js -->
+    </section>
+
+    <!-- 2. Village Hub -->
+    <section id="screen-village" class="screen screen-village" aria-label="Le Village d'Adilou">
+      <!-- Rendered by js/village.js -->
+    </section>
+
+    <!-- 3. Exercise Adventure -->
+    <section id="screen-exercise" class="screen screen-exercise" aria-label="Aventure éducative">
+      <!-- Rendered by js/exercises.js -->
+    </section>
+
+    <!-- 4. Magic Garden -->
+    <section id="screen-garden" class="screen screen-garden" aria-label="Mon Jardin Magique">
+      <!-- Rendered by js/garden.js -->
+    </section>
+
+    <!-- 5. Fairground Mini-games -->
+    <section id="screen-minigames" class="screen screen-minigames" aria-label="La Fête Foraine">
+      <!-- Rendered by js/minigames.js -->
+    </section>
+
+    <!-- 6. Holiday Notebook -->
+    <section id="screen-notebook" class="screen screen-notebook" aria-label="Mon Carnet de Vacances">
+      <!-- Rendered by js/notebook.js -->
+    </section>
+  </main>
+
+  <!-- Modal overlay -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div id="modal-card" class="modal-card">
+      <!-- Dynamic modal content -->
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden" aria-live="polite"></div>
+
+  <!-- Global confetti canvas -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Ordered scripts (classic global namespace for file:// & http:// compatibility) -->
+  <script src="js/config.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/mascot.js"></script>
+  <script src="js/content/maternelle.js"></script>
+  <script src="js/content/cycle2.js"></script>
+  <script src="js/content/cycle3.js"></script>
+  <script src="js/content/bank_maternelle.js"></script>
+  <script src="js/content/bank_cycle2.js"></script>
+  <script src="js/content/bank_cycle3.js"></script>
+  <script src="js/content/generators.js"></script>
+  <script src="js/exercises.js"></script>
+  <script src="js/garden.js"></script>
+  <script src="js/minigames.js"></script>
+  <script src="js/village.js"></script>
+  <script src="js/notebook.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

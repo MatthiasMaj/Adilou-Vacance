@@ -1,0 +1,19 @@
+{
+  "name": "Adilou Vacances",
+  "short_name": "Adilou",
+  "description": "Jeu éducatif interactif pour enfants de la Petite Section au CM2.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#38bdf8",
+  "theme_color": "#38bdf8",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
